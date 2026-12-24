@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات عزري سفيان — ريلز قرآن وبطاقات وتحويل ملفات من المتصفح</title>
+<meta name="description" content="موقع أدوات عربي يعمل من المتصفح دون تثبيت: إنشاء ريلز قرآن، بطاقات وقصص، تحويل الصور وPDF وWord، وتنزيل ملف برابط مباشر. ملفاتك تُعالج داخل جهازك ولا تُرفع إلى خادم.">
+<meta name="theme-color" content="#07182b">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:'Amiri';src:url('fonts/Amiri-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Amiri';src:url('fonts/Amiri-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Scheherazade New';src:url('fonts/ScheherazadeNew-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Cairo';src:url('fonts/Cairo-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cairo';src:url('fonts/Cairo-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{background:#07182b;color:#f3ead2;font-family:'Amiri',serif;font-size:19px;line-height:1.7}
+.num{font-family:'Cairo',sans-serif}
+header{background:linear-gradient(180deg,#0a2240,#07182b);border-bottom:2px solid #d4af37;padding:14px 12px 10px;text-align:center}
+header img{width:74px;height:74px;border-radius:16px;border:2px solid #d4af37}
+header h1{margin:4px 0 0;font-size:34px;color:#f0d98c;line-height:1.4}
+header p{margin:0;color:#bfe3d8;font-size:18px}
+main{max-width:920px;margin:0 auto;padding:14px 12px 40px}
+.privacy{background:#0b2e2a;border:1px solid #0e7c66;border-radius:14px;padding:10px 14px;margin:6px 0 16px;text-align:center;color:#d8f3ea}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.tool-card{background:#0c2547;border:1px solid #1d4a73;border-radius:18px;padding:18px 14px;text-align:center;cursor:pointer;color:#f3ead2;font-family:'Amiri',serif;width:100%}
+.tool-card:active{border-color:#d4af37}
+.tool-card .ic{font-size:44px;line-height:1.2}
+.tool-card h2{margin:4px 0;font-size:26px;color:#f0d98c}
+.tool-card p{margin:0;color:#c9d8e8;font-size:17px}
+section.tool{display:none;background:#0a2038;border:1px solid #1d4a73;border-radius:18px;padding:16px 14px 22px}
+section.tool.open{display:block}
+section.tool h2{margin:0 0 6px;font-size:29px;color:#f0d98c;text-align:center}
+section.tool .sub{text-align:center;color:#c9d8e8;margin:0 0 14px}
+label{display:block;margin:14px 0 4px;color:#f0d98c;font-size:19px}
+input[type=text],input[type=url],input[type=number],select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #2a5a8a;background:#061527;color:#fff;font-family:'Amiri',serif;font-size:19px}
+textarea{min-height:110px;line-height:1.9}
+input[type=file]{width:100%;padding:11px;border-radius:12px;border:1px dashed #2a5a8a;background:#061527;color:#d8f3ea;font-family:'Amiri',serif;font-size:17px}
+input[type=range]{width:100%;accent-color:#d4af37;height:36px}
+input[type=color]{width:64px;height:48px;border:1px solid #2a5a8a;border-radius:10px;background:#061527;padding:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px;min-width:0}
+.row .narrow{flex:0 1 110px}
+.btn{display:block;width:100%;min-height:56px;margin:14px 0 0;padding:10px 14px;border-radius:14px;border:none;background:linear-gradient(180deg,#12957a,#0b6b55);color:#fff;font-family:'Amiri',serif;font-size:22px;font-weight:700;cursor:pointer;line-height:1.5}
+.btn.gold{background:linear-gradient(180deg,#e3c25c,#b8932e);color:#231a02}
+.btn.plain{background:#123a63;color:#eaf2fb}
+.btn.danger{background:#7a2430}
+.btn:disabled{opacity:.5}
+.btn:active{filter:brightness(1.15)}
+.back{background:none;border:1px solid #2a5a8a;color:#bfe3d8;border-radius:12px;padding:8px 18px;font-family:'Amiri',serif;font-size:19px;cursor:pointer;margin-bottom:8px}
+canvas.preview{display:block;max-width:100%;height:auto;margin:14px auto 4px;border:2px solid #d4af37;border-radius:14px;background:#000}
+canvas.tall{max-height:62vh;width:auto}
+.msg{margin:12px 0 0;padding:10px 14px;border-radius:12px;display:none;white-space:pre-wrap;word-break:break-word}
+.msg.ok{display:block;background:#0b2e2a;border:1px solid #0e7c66;color:#d8f3ea}
+.msg.err{display:block;background:#3a1220;border:1px solid #a33;color:#ffd9d9}
+.msg.info{display:block;background:#0c2547;border:1px solid #2a5a8a;color:#dbe9f7}
+.note{color:#a9c2da;font-size:16.5px;margin:10px 0 0}
+.limit{background:#2a2110;border:1px solid #8a6d1f;border-radius:12px;padding:10px 14px;color:#f3e3b3;margin:14px 0 0;font-size:17px}
+progress{width:100%;height:22px;accent-color:#d4af37;display:none;margin-top:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tabs button{flex:1 1 100px;min-height:52px;border-radius:12px;border:1px solid #2a5a8a;background:#0c2547;color:#dbe9f7;font-family:'Amiri',serif;font-size:20px;cursor:pointer;padding:6px}
+.tabs button.on{background:#0b6b55;color:#fff;border-color:#d4af37}
+.pane{display:none}.pane.on{display:block}
+footer{text-align:center;color:#8fa9c4;padding:18px 12px 30px;font-size:16px}
+footer a{color:#f0d98c}
+#wordWrap{position:fixed;top:0;inset-inline-start:0;width:0;height:0;overflow:hidden}
+#wordRender{width:794px;background:#fff;color:#111;padding:56px 60px;font-family:'Amiri',serif;font-size:21px;line-height:1.95;direction:rtl;text-align:right}
+#wordRender img{max-width:100%}
+#wordRender table{border-collapse:collapse;max-width:100%}
+#wordRender td,#wordRender th{border:1px solid #999;padding:4px 8px}
+</style>
+</head>
+<body>
+<header>
+<img src="icons/icon-192.png" alt="شعار عزري سفيان">
+<h1>أدوات عزري سفيان</h1>
+<p>أدوات عربية تعمل من المتصفح مباشرة — دون تثبيت أي برنامج</p>
+</header>
+<main>
+<div id="home">
+<div class="privacy">🔒 ملفاتك تُعالج داخل هاتفك أو حاسوبك نفسه، ولا تُرفع إلى أي خادم. النص القرآني وحده يُجلب من مصدره عند اختيار سورة جاهزة.</div>
+<div class="grid">
+<button class="tool-card" data-open="reels"><div class="ic">🎬</div><h2>ريلز قرآن</h2><p>فيديو عمودي بآيات تظهر واحدة بعد واحدة، دون موسيقى</p></button>
+<button class="tool-card" data-open="cards"><div class="ic">🖼️</div><h2>بطاقات وقصص</h2><p>صورة بخط كبير للقصص والمنشورات بمقاسات جاهزة</p></button>
+<button class="tool-card" data-open="convert"><div class="ic">🔄</div><h2>تحويل الصيغ</h2><p>صور، وPDF إلى صور أو نص أو Word، وWord إلى PDF</p></button>
+<button class="tool-card" data-open="download"><div class="ic">⬇️</div><h2>تنزيل ملف</h2><p>تنزيل ملف برابط مباشر تملكه أو مسموح بتنزيله</p></button>
+</div>
+<p class="note" style="text-align:center;margin-top:16px">افتح أي أداة وجرّبها فورًا. يمكنك أيضًا إضافة هذه الصفحة إلى الشاشة الرئيسية من قائمة المتصفح إن أردت، دون أن يكون ذلك لازمًا.</p>
+</div>
+
+<!-- ريلز قرآن -->
+<section class="tool" id="tool-reels">
+<button class="back" data-back>→ رجوع للأدوات</button>
+<h2>🎬 ريلز قرآن عمودي</h2>
+<p class="sub">فيديو عمودي <span class="num">720×1280</span> تظهر فيه الآيات واحدة بعد واحدة، دون موسيقى.</p>
+<label>اختر سورة جاهزة (يُجلب نصها من مصدر قرآني عام)</label>
+<select id="reelSurah"></select>
+<div class="row">
+<div><label>من الآية</label><input type="number" id="reelFrom" value="1" min="1"></div>
+<div><label>إلى الآية</label><input type="number" id="reelTo" value="4" min="1"></div>
+</div>
+<button class="btn plain" id="reelFetch">جلب آيات السورة</button>
+<p class="note">مصدر النص الجاهز: واجهة AlQuran Cloud العامة (الرسم العثماني). إن لم يكن عندك إنترنت أو فشل الجلب، اكتب النص بنفسك في الخانة التالية.</p>
+<label>عنوان يظهر أعلى الفيديو</label>
+<input type="text" id="reelTitle" value="سورة الإخلاص">
+<label>الآيات — كل آية أو جزء في سطر وحده</label>
+<textarea id="reelText" dir="rtl"></textarea>
+<div class="row">
+<div><label>الخط</label>
+<select id="reelFont"><option value="Scheherazade New">Scheherazade New</option><option value="Amiri">Amiri</option></select></div>
+<div><label>الخلفية</label>
+<select id="reelBg">
+<option value="night">ليل كحلي</option><option value="emerald">زمردي</option>
+<option value="desert">رملي دافئ</option><option value="plum">عنابي</option>
+<option value="black">أسود</option></select></div>
+<div class="narrow"><label>لون النص</label><input type="color" id="reelColor" value="#ffffff"></div>
+</div>
+<label>حجم الخط: <span class="num" id="reelSizeVal">54</span></label>
+<input type="range" id="reelSize" min="34" max="84" value="54">
+<label>مدة كل آية بالثواني: <span class="num" id="reelSecVal">4</span></label>
+<input type="range" id="reelSec" min="2" max="10" value="4">
+<label>أو خلفية صورة من جهازك (اختياري)</label>
+<input type="file" id="reelBgImg" accept="image/*">
+<label>تلاوة صوتية من جهازك تُدمج في الفيديو (اختياري، دون موسيقى)</label>
+<input type="file" id="reelAudio" accept="audio/*">
+<canvas class="preview tall" id="reelCanvas" width="720" height="1280"></canvas>
+<div class="row">
+<div><button class="btn plain" id="reelPrev">الآية السابقة</button></div>
+<div><button class="btn plain" id="reelNext">الآية التالية</button></div>
+</div>
+<button class="btn gold" id="reelPng">تنزيل صورة الآية الحالية PNG</button>
+<button class="btn" id="reelVideo">إنشاء الفيديو وتنزيله</button>
+<button class="btn danger" id="reelCancel" style="display:none">إلغاء إنشاء الفيديو</button>
+<progress id="reelProg" max="100" value="0"></progress>
+<div class="msg" id="reelMsg"></div>
+<div class="limit">صيغة الفيديو هي ما يدعمه متصفح جهازك فعلًا: غالبًا MP4 في الهواتف الحديثة أو WebM في غيرها، واسم الملف يحمل امتداده الحقيقي. إن رفضت منصةٌ ملف WebM فجرّب من متصفح يدعم MP4. إنشاء الفيديو يستغرق مدة الفيديو نفسه، فلا تغلق الصفحة أثناءه.</div>
+</section>
+
+<!-- بطاقات وقصص -->
+<section class="tool" id="tool-cards">
+<button class="back" data-back>→ رجوع للأدوات</button>
+<h2>🖼️ بطاقات وقصص</h2>
+<p class="sub">اكتب نصك واختر المقاس والخلفية، ثم نزّل الصورة جاهزة للنشر.</p>
+<label>النص الرئيسي</label>
+<textarea id="cardText">﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾</textarea>
+<label>نص فرعي أو توقيع (اختياري)</label>
+<input type="text" id="cardSub" value="سورة الشرح">
+<div class="row">
+<div><label>المقاس</label>
+<select id="cardSize">
+<option value="1080x1920">قصة عمودية 1080×1920</option>
+<option value="1080x1080">منشور مربع 1080×1080</option>
+<option value="1200x630">أفقي 1200×630</option>
+</select></div>
+<div><label>الخط</label>
+<select id="cardFont"><option value="Amiri">Amiri</option><option value="Scheherazade New">Scheherazade New</option></select></div>
+</div>
+<div class="row">
+<div><label>الخلفية</label>
+<select id="cardBg">
+<option value="night">ليل كحلي</option><option value="emerald">زمردي</option>
+<option value="desert">رملي دافئ</option><option value="plum">عنابي</option>
+<option value="black">أسود</option></select></div>
+<div><label>موضع النص</label>
+<select id="cardPos"><option value="center">في الوسط</option><option value="top">في الأعلى</option><option value="bottom">في الأسفل</option></select></div>
+<div class="narrow"><label>لون النص</label><input type="color" id="cardColor" value="#ffffff"></div>
+</div>
+<label>حجم الخط: <span class="num" id="cardSizeVal">96</span></label>
+<input type="range" id="cardFontSize" min="40" max="170" value="96">
+<label>أو خلفية صورة من جهازك (اختياري)</label>
+<input type="file" id="cardBgImg" accept="image/*">
+<canvas class="preview tall" id="cardCanvas" width="1080" height="1920"></canvas>
+<div class="row">
+<div><button class="btn gold" id="cardPng">تنزيل PNG</button></div>
+<div><button class="btn" id="cardJpg">تنزيل JPG</button></div>
+</div>
+<div class="msg" id="cardMsg"></div>
+</section>
+
+<!-- تحويل الصيغ -->
+<section class="tool" id="tool-convert">
+<button class="back" data-back>→ رجوع للأدوات</button>
+<h2>🔄 تحويل الصيغ</h2>
+<p class="sub">كل التحويل يتم داخل جهازك، وملفاتك لا تُرفع إلى أي مكان.</p>
+<div class="tabs">
+<button data-pane="pane-img" class="on">الصور</button>
+<button data-pane="pane-pdf">PDF</button>
+<button data-pane="pane-word">Word إلى PDF</button>
+</div>
+
+<div class="pane on" id="pane-img">
+<label>اختر صورة (PNG أو JPG أو WebP)</label>
+<input type="file" id="imgFile" accept="image/*">
+<div class="row">
+<div><label>حوّل إلى</label>
+<select id="imgFmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div>
+<div><label>أقصى عرض بالبكسل (0 = كما هي)</label><input type="number" id="imgMaxW" value="0" min="0"></div>
+</div>
+<label>جودة JPG/WebP: <span class="num" id="imgQVal">90</span>٪</label>
+<input type="range" id="imgQ" min="40" max="100" value="90">
+<button class="btn" id="imgGo">تحويل الصورة وتنزيلها</button>
+<div class="msg" id="imgMsg"></div>
+</div>
+
+<div class="pane" id="pane-pdf">
+<label>اختر ملف PDF</label>
+<input type="file" id="pdfFile" accept="application/pdf,.pdf">
+<div class="msg" id="pdfInfo"></div>
+<div class="row">
+<div><label>صيغة صور الصفحات</label>
+<select id="pdfImgFmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select></div>
+<div><label>دقة الصور</label>
+<select id="pdfScale"><option value="1.5">متوسطة</option><option value="2.5">عالية</option><option value="1">خفيفة</option></select></div>
+</div>
+<button class="btn gold" id="pdfImages">PDF إلى صور (ملف ZIP بكل الصفحات)</button>
+<button class="btn plain" id="pdfTextBtn">PDF إلى نص</button>
+<textarea id="pdfTextOut" placeholder="سيظهر النص المستخرج هنا، ويمكنك نسخه وتعديله" style="display:none"></textarea>
+<button class="btn plain" id="pdfTxtDl" style="display:none">تنزيل النص TXT</button>
+<button class="btn" id="pdfWord">PDF إلى Word ‏(DOCX)</button>
+<progress id="pdfProg" max="100" value="0"></progress>
+<div class="msg" id="pdfMsg"></div>
+<div class="limit">حدود صريحة: تحويل PDF إلى نص أو Word ينفع عندما يكون النص داخل الملف قابلًا للنسخ أصلًا. إن كان PDF صورة ممسوحة من ورق فلن يخرج منه نص (لا توجد قراءة ضوئية OCR هنا). والتنسيق والجداول والصور لا تُحفظ في ملف Word كما هي؛ يخرج النص فقراتٍ مرتبة.</div>
+</div>
+
+<div class="pane" id="pane-word">
+<label>اختر ملف Word ‏(DOCX)</label>
+<input type="file" id="wordFile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+<button class="btn" id="wordGo">تحويل Word إلى PDF وتنزيله</button>
+<div class="msg" id="wordMsg"></div>
+<div class="limit">يُبنى PDF من عرض المستند صفحاتٍ مصوّرة حتى تبقى العربية سليمة الحروف. التنسيق المعقّد والجداول الكبيرة قد تختلف عن الأصل، وملفات DOC القديمة غير مدعومة (DOCX فقط).</div>
+</div>
+</section>
+
+<!-- تنزيل ملف -->
+<section class="tool" id="tool-download">
+<button class="back" data-back>→ رجوع للأدوات</button>
+<h2>⬇️ تنزيل ملف برابط مباشر</h2>
+<p class="sub">الصق رابطًا مباشرًا لملف تملكه أو مسموح لك بتنزيله، وسنحاول تنزيله إلى جهازك.</p>
+<label>رابط الملف المباشر</label>
+<input type="url" id="dlUrl" dir="ltr" placeholder="https://example.com/file.pdf">
+<button class="btn" id="dlGo">تنزيل الملف</button>
+<div class="msg" id="dlMsg"></div>
+<div class="limit">هذه الأداة للروابط المباشرة المشروعة فقط، وليست لتنزيل فيديوهات أو محتوى محمي من المنصات. بعض المواقع تمنع المتصفح من جلب ملفاتها من موقع آخر؛ عندها سنفتح الرابط في تبويب جديد لتنزّله من مصدره.</div>
+</section>
+</main>
+<footer>
+أدوات عزري سفيان — صُنعت لتعمل من المتصفح دون تثبيت.<br>
+<a href="https://soufazri-wq.github.io/djlal-apps/">موقع عزري سفيان لبرامجه</a>
+</footer>
+<div id="wordWrap" aria-hidden="true"><div id="wordRender"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
